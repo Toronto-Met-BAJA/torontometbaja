@@ -47,6 +47,12 @@ Push to main → GitHub Actions → npm ci → npm run build → Firebase Hostin
 
 The site is statically exported (`output: 'export'` in `next.config.js`) and deployed to Firebase Hosting. SPA routing is handled via a Firebase rewrite rule (`** → /index.html`).
 
+### Animated Branch Preview
+
+Pushes to `animated` run `.github/workflows/preview-animated.yml` and deploy to the Firebase Hosting `animated` preview channel. The preview URL appears in the deployment step's output and expires seven days after the latest deployment. Further pushes update the same channel.
+
+This workflow leaves the live Hosting channel and shared Firebase Auth domains unchanged. The production Analytics measurement ID is omitted from preview builds. Gallery media still uses the existing Google Drive configuration; API referrer restrictions must allow the preview hostname for media to load.
+
 ## Local Development
 
 ```bash

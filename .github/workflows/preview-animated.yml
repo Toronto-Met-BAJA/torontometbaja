@@ -1,0 +1,51 @@
+name: Animated branch preview
+
+on:
+  push:
+    branches:
+      - animated
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-preview-animated
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/animated'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build preview
+        run: npm run build
+        env:
+          NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY: ${{ secrets.NEXT_PUBLIC_GOOGLE_DRIVE_API_KEY }}
+          NEXT_PUBLIC_GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_DRIVE_FOLDER_ID }}
+          # Preview traffic does not use the production Analytics measurement ID.
+
+      - name: Authenticate preview deployment
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: torontometbaja
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TORONTOMETBAJA }}
+
+      - name: Deploy animated preview only
+        run: >-
+          npx --yes firebase-tools@15.34.0 hosting:channel:deploy animated
+          --project torontometbaja
+          --expires 7d
+          --no-authorized-domains
+          --non-interactive
+          --json

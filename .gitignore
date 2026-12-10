@@ -38,6 +38,8 @@ next-env.d.ts
 
 # firebase
 .firebase/
+/firebase-debug*.log
+/gha-creds-*.json
 
 # lockfiles (keep package-lock.json for CI)
 pnpm-lock.yaml

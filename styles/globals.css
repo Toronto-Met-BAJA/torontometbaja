@@ -18,3 +18,54 @@
 .clip-path-slant {
   clip-path: polygon(100% 0, 0 0, 100% 100%);
 }
+
+/* A fixed-size tire tread motif. Only its composited layer moves. */
+.baja-track {
+  height: 4rem;
+}
+
+.baja-track-treads {
+  opacity: 0.18;
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 13px,
+    #ee3124 13px 19px,
+    transparent 19px 32px
+  );
+  mask-image: linear-gradient(
+    transparent,
+    #000 25% 40%,
+    transparent 40% 60%,
+    #000 60% 75%,
+    transparent
+  );
+}
+
+/* Settle server-rendered motion before hydration as well as CSS hover effects. */
+@media (prefers-reduced-motion: reduce) {
+  .baja-gallery-video {
+    position: absolute;
+    top: 0;
+  }
+
+  [data-baja-motion] {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-baja-motion="reveal"] {
+    opacity: 1 !important;
+  }
+
+  [data-baja-motion] *,
+  .baja-static-hover {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+
+  .baja-static-hover:hover,
+  .baja-static-hover:active {
+    transform: none !important;
+  }
+}

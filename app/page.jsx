@@ -7,13 +7,18 @@ import { Image as HeroImage } from "@heroui/image";
 
 import { title } from "@/components/primitives";
 import { sponsors } from "@/config/data";
+import {
+  SuspensionReveal,
+  TerrainSweep,
+  TelemetryCounter,
+} from "@/components/motion/baja-motion";
 import "../styles/globals.css";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center justify-center">
+    <div className="flex w-full flex-col items-center justify-center overflow-x-clip">
       {/* HERO SECTION */}
-      <section className="relative w-full overflow-hidden bg-theme text-white w-screen">
+      <section className="relative w-full overflow-hidden bg-theme text-white">
         {/* Background image */}
         <div className="absolute inset-0">
           <Image
@@ -31,33 +36,16 @@ export default function Home() {
         </div>
 
         {/* Banner content */}
-        <div className="
-          relative z-10 flex 
-          min-h-[50vh]
-          sm:min-h-[55vh]
-          md:min-h-[60vh]
-          lg:min-h-[70vh]
-          flex-col items-center justify-start
-          px-4
-          pt-20 sm:pt-28 md:pt-32 lg:pt-40
-        "
-        >
-          <div className="max-w-4xl w-full mx-auto flex justify-center">
+        <div className="relative z-10 mx-auto flex min-h-[520px] max-w-7xl items-center justify-center px-4 py-24 sm:min-h-[560px] sm:px-8 lg:min-h-[70vh] lg:justify-end">
+          <SuspensionReveal
+            className="w-full max-w-2xl"
+            delay={0.12}
+            direction="right"
+            distance={40}
+          >
             <div
               id="banner"
-              className="flex flex-wrap items-center justify-center gap-4 backdrop-blur-lg rounded-[2vw] py-[1vw] px-[3vw] shadow-md 
-                translate-x-0
-                sm:translate-x-1/3
-                md:translate-x-1/3
-                lg:translate-x-1/3
-                xl:translate-x-3/7
-
-                translate-y-0
-                sm:translate-y-5/7
-                md:translate-y-6/11
-                lg:translate-y-1/5
-                xl:translate-y-1/3
-              "
+              className="relative flex flex-wrap items-center justify-center gap-4 rounded-3xl border border-white/15 bg-black/35 px-6 py-8 shadow-md backdrop-blur-lg sm:px-10"
             >
               {/* Text block */}
               <div className="flex flex-col text-right">
@@ -86,7 +74,11 @@ export default function Home() {
                 />
               </div>
             </div>
-          </div>
+          </SuspensionReveal>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-16 opacity-60">
+          <TerrainSweep />
         </div>
 
         {/* Curved bottom edge */}
@@ -103,85 +95,127 @@ export default function Home() {
 
       {/* CONTENT SECTION */}
       <section className="flex flex-col items-center gap-12 pb-16 pt-16 bg-background w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        
         {/* CURRENT SPONSORS */}
-        <div className="flex flex-col gap-8 w-full bg-default-50 dark:bg-default-100/30 p-8 sm:p-12 rounded-[2.5rem]">
+        <SuspensionReveal className="flex flex-col gap-8 w-full bg-default-50 dark:bg-default-100/30 p-8 sm:p-12 rounded-[2.5rem]">
           <div className="text-center">
-            <h3 className="text-tiny font-bold uppercase tracking-[0.5em] text-[#EE3124] mb-2">Powered By</h3>
-            <h2 className="text-2xl font-black italic text-default-800 ">OUR OFFICIAL PARTNERS</h2>
+            <h3 className="text-tiny font-bold uppercase tracking-[0.5em] text-[#EE3124] mb-2">
+              Powered By
+            </h3>
+            <h2 className="text-2xl font-black italic text-default-800 ">
+              OUR OFFICIAL PARTNERS
+            </h2>
           </div>
-          
+
           <div className="flex flex-wrap items-center justify-center gap-12 md:gap-16">
             {sponsors.map((sponsor, idx) => (
-              <a 
-                key={idx} 
-                href={sponsor.website} 
-                target="_blank" 
-                rel="noreferrer"
-                className="transition-all duration-300 transform hover:scale-110 active:scale-95"
+              <SuspensionReveal
+                key={sponsor.name}
+                delay={idx * 0.08}
+                distance={14}
               >
-                <HeroImage
-                  src={sponsor.logoUrl}
-                  alt={sponsor.name}
-                  height={60}
-                  className="max-h-[60px] w-auto max-w-[140px] object-contain"
-                  radius="none"
-                />
-              </a>
+                <a
+                  href={sponsor.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="baja-static-hover block rounded-lg transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#EE3124]"
+                >
+                  <HeroImage
+                    src={sponsor.logoUrl}
+                    alt={sponsor.name}
+                    height={60}
+                    className="max-h-[60px] w-auto max-w-[140px] object-contain"
+                    radius="none"
+                  />
+                </a>
+              </SuspensionReveal>
             ))}
           </div>
-          
+
           <div className="text-center mt-4">
-            <Button 
-                variant="flat"
-                className="font-bold uppercase tracking-widest text-tiny border-b-2 border-[#EE3124] rounded-none hover:bg-default-100 transition-colors"
-                onPress={() => window.location.href = '/sponsors'}
+            <Button
+              variant="flat"
+              className="font-bold uppercase tracking-widest text-tiny border-b-2 border-[#EE3124] rounded-none hover:bg-default-100 transition-colors"
+              onPress={() => (window.location.href = "/sponsors")}
             >
               View our Sponsors
             </Button>
           </div>
-        </div>
+        </SuspensionReveal>
 
         {/* OVERVIEW SECTION - NOW BELOW */}
         <div className="flex flex-col lg:flex-row gap-12 items-center mt-8">
-          <div className="flex-1 text-left flex flex-col gap-6">
-            <h2 className={title({ size: "lg", italic: true })}>A LEGACY OF <span className="text-[#EE3124]">EXCELLENCE</span></h2>
+          <SuspensionReveal
+            className="flex-1 text-left flex flex-col gap-6"
+            direction="left"
+          >
+            <h2 className={title({ size: "lg", italic: true })}>
+              A LEGACY OF <span className="text-[#EE3124]">EXCELLENCE</span>
+            </h2>
             <div className="flex flex-col gap-4 text-default-600 leading-relaxed text-lg italic">
               <p>
-                Toronto Met Baja Racing (TMBR) is a student-led engineering design team at Toronto Metropolitan University. 
-                Competing since 1983, we are the oldest design team on campus, dedicated to designing, building, and racing 
-                a high-performance off-road vehicle from the ground up every season.
+                Toronto Met Baja Racing (TMBR) is a student-led engineering
+                design team at Toronto Metropolitan University. Competing since
+                1983, we are the oldest design team on campus, dedicated to
+                designing, building, and racing a high-performance off-road
+                vehicle from the ground up every season.
               </p>
               <p>
-                Our mission is to bridge the gap between classroom theory and real-world implementation, 
-                preparing the next generation of engineers through hands-on fabrication, advanced simulation, and 
+                Our mission is to bridge the gap between classroom theory and
+                real-world implementation, preparing the next generation of
+                engineers through hands-on fabrication, advanced simulation, and
                 international competitions.
               </p>
             </div>
-          </div>
-          
-          <div className="flex-1 grid grid-cols-2 gap-4 w-full">
+          </SuspensionReveal>
+
+          <SuspensionReveal
+            className="flex-1 grid grid-cols-2 gap-4 w-full"
+            direction="right"
+            delay={0.12}
+          >
             <Card className="border-none bg-default-50 dark:bg-default-100/50 shadow-none hover:bg-default-100 transition-colors">
               <CardBody className="p-6 text-center flex flex-col items-center justify-center gap-2">
-                <span className="text-4xl font-black italic text-[#EE3124]">40+</span>
-                <span className="text-tiny font-bold uppercase tracking-widest text-default-500">Years of History</span>
+                <TelemetryCounter
+                  value={40}
+                  suffix="+"
+                  className="text-4xl font-black italic text-[#EE3124]"
+                />
+                <span className="text-tiny font-bold uppercase tracking-widest text-default-500">
+                  Years of History
+                </span>
               </CardBody>
             </Card>
             <Card className="border-none bg-default-50 dark:bg-default-100/50 shadow-none hover:bg-default-100 transition-colors">
               <CardBody className="p-6 text-center flex flex-col items-center justify-center gap-2">
-                <span className="text-4xl font-black italic text-[#EE3124]">75+</span>
-                <span className="text-tiny font-bold uppercase tracking-widest text-default-500">Active Members</span>
+                <TelemetryCounter
+                  value={75}
+                  suffix="+"
+                  className="text-4xl font-black italic text-[#EE3124]"
+                />
+                <span className="text-tiny font-bold uppercase tracking-widest text-default-500">
+                  Active Members
+                </span>
               </CardBody>
             </Card>
             <Card className="border-none bg-default-50 dark:bg-default-100/50 shadow-none col-span-2 hover:bg-default-100 transition-colors">
               <CardBody className="p-6 text-center flex flex-col items-center justify-center gap-2">
-                <span className="text-3xl font-black italic text-[#EE3124]">International</span>
-                <span className="text-tiny font-bold uppercase tracking-widest text-default-500">SAE Competitions</span>
+                <span className="text-3xl font-black italic text-[#EE3124]">
+                  International
+                </span>
+                <span className="text-tiny font-bold uppercase tracking-widest text-default-500">
+                  SAE Competitions
+                </span>
               </CardBody>
             </Card>
-          </div>
+          </SuspensionReveal>
         </div>
       </section>
-    </main>
+      <div
+        className="w-full border-t border-divider"
+        aria-label="Off-road track decoration"
+      >
+        <TerrainSweep continuous />
+      </div>
+    </div>
   );
 }
